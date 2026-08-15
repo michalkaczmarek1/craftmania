@@ -82,6 +82,9 @@
             "config/packages/fos_rest.yaml"
         ]
     },
+    "furgonetka/sylius-furgonetka-plugin": {
+        "version": "1.0.0"
+    },
     "knplabs/knp-gaufrette-bundle": {
         "version": "v0.9.0"
     },

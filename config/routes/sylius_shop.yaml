@@ -4,6 +4,12 @@ sylius_shop:
     requirements:
         _locale: ^[A-Za-z]{2,4}(_([A-Za-z]{4}|[0-9]{3}))?(_([A-Za-z]{2}|[0-9]{3}))?$
 
+furgonetka_sylius_furgonetka_plugin_shop:
+    resource: "@FurgonetkaSyliusFurgonetkaPlugin/Resources/config/shop_routing.yaml"
+    prefix: /{_locale}
+    requirements:
+        _locale: ^[A-Za-z]{2,4}(_([A-Za-z]{4}|[0-9]{3}))?(_([A-Za-z]{2}|[0-9]{3}))?$
+
 sylius_shop_payum:
     resource: "@SyliusPayumBundle/Resources/config/routing/integrations/sylius_shop.yaml"
 
