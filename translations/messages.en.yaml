@@ -1,0 +1,7 @@
+app:
+    form:
+        taxon:
+            meta_title: 'Meta title (SEO)'
+            meta_title_help: 'Page title shown in Google results. Best kept under 60 characters. Empty = category name and shop name.'
+            meta_description: 'Meta description (SEO)'
+            meta_description_help: 'Snippet below the title in Google results. Best kept at 150-160 characters.'

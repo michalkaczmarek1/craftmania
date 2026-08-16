@@ -279,3 +279,19 @@ sylius_twig_hooks:
         'sylius_shop.base#javascripts':
             app_javascripts:
                 template: 'shop/javascripts.html.twig'
+
+        # Pola SEO taksonu (meta title / meta description) w formularzu kategorii.
+        'sylius_admin.taxon.create.content.sections.form.translations':
+            app_meta_title:
+                template: 'admin/taxon/form/translations/meta_title.html.twig'
+                priority: -100
+            app_meta_description:
+                template: 'admin/taxon/form/translations/meta_description.html.twig'
+                priority: -200
+        'sylius_admin.taxon.update.content.sections.form.translations':
+            app_meta_title:
+                template: 'admin/taxon/form/translations/meta_title.html.twig'
+                priority: -100
+            app_meta_description:
+                template: 'admin/taxon/form/translations/meta_description.html.twig'
+                priority: -200

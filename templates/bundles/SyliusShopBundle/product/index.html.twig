@@ -1,0 +1,34 @@
+{% extends '@SyliusShop/shared/layout/base.html.twig' %}
+
+{% set prefixes = ['sylius_shop.product.index'] %}
+
+{# Sylius zostawia na listingu kategorii domyślny <title> (samą nazwę kanału) i nie daje meta description ani canonicala. #}
+{% set app_taxon = app_current_taxon() %}
+{% set app_taxon_translation = app_taxon is not null ? app_taxon.translation : null %}
+
+{% block title %}
+    {%- if app_taxon_translation is not null -%}
+        {{- app_taxon_translation.metaTitle ?: app_taxon.name ~ ' | ' ~ sylius.channel.name -}}
+    {%- else -%}
+        {{- parent() -}}
+    {%- endif -%}
+{% endblock %}
+
+{% block metatags %}
+    {{ parent() }}
+
+    {% if app_taxon_translation is not null %}
+        {% if app_taxon_translation.metaDescription %}
+            <meta name="description" content="{{ app_taxon_translation.metaDescription }}">
+        {% endif %}
+
+        {# Listing przyjmuje ?sorting[...], ?limit i ?page — bez canonicala każdy wariant to osobny adres dla Google. #}
+        {% set app_page = app.request.query.getInt('page', 1) %}
+        {% set app_canonical = url('sylius_shop_product_index', { slug: app_taxon.slug, _locale: app_taxon_translation.locale }) %}
+        <link rel="canonical" href="{{ app_canonical }}{{ app_page > 1 ? '?page=' ~ app_page : '' }}">
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+    {% hook 'sylius_shop.product.index' with { products, resources } %}
+{% endblock %}

@@ -1,0 +1,24 @@
+// Główne menu kategorii: Sylius układa je w jeden rząd bez zawijania (.navbar-nav.flex-lg-row),
+// więc przy kilkunastu kategoriach pozycje wychodziły poza ekran. Poniżej pozwalamy im
+// przechodzić do kolejnego wiersza i zwężamy odstępy, żeby zmieściło się ich więcej w rzędzie.
+@media (min-width: 992px) {
+  .navbar .navbar-nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    // !important, bo klasa .gap-lg-4 z Bootstrapa jest utility i sama ma !important.
+    column-gap: 0.75rem !important;
+    row-gap: 0.125rem !important;
+
+    .nav-link {
+      // Nazwy kategorii łamały się w środku ("Pamiątki / okolicznościowe") — trzymamy je w jednej linii.
+      white-space: nowrap;
+      padding-inline: 0.375rem;
+      font-size: 0.9375rem;
+    }
+
+    // Pozycje rozwijalne mają dodatkową strzałkę, która niepotrzebnie odsuwa tekst.
+    .nav-item.dropdown .nav-link {
+      gap: 0.125rem;
+    }
+  }
+}

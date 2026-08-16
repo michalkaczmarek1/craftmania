@@ -1,0 +1,7 @@
+app:
+    form:
+        taxon:
+            meta_title: 'Meta title (SEO)'
+            meta_title_help: 'Tytuł strony w wynikach Google. Optymalnie do 60 znaków. Puste = nazwa kategorii i nazwa sklepu.'
+            meta_description: 'Meta description (SEO)'
+            meta_description_help: 'Opis pod tytułem w wynikach Google. Optymalnie 150–160 znaków.'
